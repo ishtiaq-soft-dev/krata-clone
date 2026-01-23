@@ -74,15 +74,47 @@ def create_layout():
             html.Div(
                 [
                     _section_header("Map Tools"),
-                    dcc.Tabs(
-                        id='map-tools-tabs',
-                        value='modify',
-                        children=[
-                            dcc.Tab(label='Modify geometries', value='modify', className='custom-tab'),
-                            dcc.Tab(label='Transform geome', value='transform', className='custom-tab'),
+                    html.Div(
+                        [
+                            html.Button(
+                                "Modify geometries",
+                                id='map-tool-modify',
+                                n_clicks=0,
+                                className='map-tool-btn',
+                                style={
+                                    'flex': '1',
+                                    'padding': '8px 12px',
+                                    'backgroundColor': '#e6e6e6',
+                                    'color': '#3c3c3c',
+                                    'border': 'none',
+                                    'borderRadius': '4px 0 0 4px',
+                                    'cursor': 'pointer',
+                                    'fontSize': '13px',
+                                    'fontWeight': 'normal'
+                                }
+                            ),
+                            html.Button(
+                                "Transform geome",
+                                id='map-tool-transform',
+                                n_clicks=0,
+                                className='map-tool-btn',
+                                style={
+                                    'flex': '1',
+                                    'padding': '8px 12px',
+                                    'backgroundColor': 'white',
+                                    'color': '#3c3c3c',
+                                    'border': '1px solid #e6e6e6',
+                                    'borderLeft': 'none',
+                                    'borderRadius': '0 4px 4px 0',
+                                    'cursor': 'pointer',
+                                    'fontSize': '13px',
+                                    'fontWeight': 'normal'
+                                }
+                            ),
                         ],
-                        className='custom-tabs'
+                        style={'display': 'flex', 'gap': '0'}
                     ),
+                    dcc.Store(id='map-tools-tabs', data='modify'),
                 ],
                 style={'padding': '14px 16px', 'borderBottom': '1px solid #e6e6e6'}
             ),
@@ -93,22 +125,46 @@ def create_layout():
                     _section_header("Editor Mode"),
                     html.Div(
                         [
-                            html.I(className="fas fa-dot-circle", style={'position': 'absolute', 'left': '10px', 'top': '50%', 'transform': 'translateY(-50%)', 'color': '#1b3c73', 'fontSize': '12px'}),
+                            html.I(
+                                className="fas fa-project-diagram",
+                                style={
+                                    'position': 'absolute',
+                                    'left': '10px',
+                                    'top': '50%',
+                                    'transform': 'translateY(-50%)',
+                                    'color': '#3c3c3c',
+                                    'fontSize': '14px',
+                                    'zIndex': 1
+                                }
+                            ),
                             dcc.Dropdown(
                                 id='editor-mode-dropdown',
                                 options=[
-                                    {'label': 'View & Edit Features', 'value': 'view'},
                                     {'label': 'Draw Transmission Lines', 'value': 'draw_lines'},
                                     {'label': 'Draw Substations', 'value': 'draw_subs'},
                                     {'label': 'Cut-In Tool (Split Lines)', 'value': 'cut'},
+                                    {'label': 'View & Edit Features', 'value': 'view'},
                                 ],
-                                value='view',
+                                value='draw_lines',
                                 clearable=False,
-                                style={'marginBottom': '8px', 'paddingLeft': '24px'},
+                                style={
+                                    'marginBottom': '8px',
+                                    'paddingLeft': '28px',
+                                    'backgroundColor': 'white',
+                                    'border': '1px solid #e6e6e6',
+                                    'borderRadius': '4px'
+                                },
                                 optionHeight=32
                             ),
                         ],
-                        style={'position': 'relative'}
+                        style={'position': 'relative', 'marginBottom': '8px'}
+                    ),
+                    html.Div(
+                        id='editor-mode-instruction',
+                        children=html.Span(
+                            "Select 'Cut-In Tool' to split lines.",
+                            style={'fontSize': '11px', 'color': '#8a8a8a'}
+                        ),
                     ),
                 ],
                 style={'padding': '14px 16px', 'borderBottom': '1px solid #e6e6e6'}
@@ -118,22 +174,50 @@ def create_layout():
             html.Div(
                 [
                     _section_header("Filters"),
-                    html.Label("Voltage (kV)", style={'fontSize': '12px', 'fontWeight': 'bold', 'marginBottom': '8px', 'display': 'block', 'color': '#1b3c73'}),
-                    dcc.Dropdown(
-                        id='voltage-dropdown',
-                        multi=True,
-                        placeholder='Select voltages',
-                        options=[{'label': f"{v} kV", 'value': v} for v in [132, 220, 275, 330, 400, 500]],
-                        value=[400, 500],
-                        style={'marginBottom': '8px'}
-                    ),
+                    html.Label("Voltage (kV)", style={'fontSize': '12px', 'fontWeight': 'bold', 'marginBottom': '8px', 'display': 'block', 'color': '#3c3c3c'}),
                     html.Div(
-                        [
-                            dcc.Input(id='voltage-input', type='number', placeholder='Add kV', min=1, step=1, style={'width': '60%', 'marginRight': '8px', 'height': '32px'}),
-                            html.Button('Add', id='voltage-add-btn', n_clicks=0, className='btn btn-primary', style={'width': '35%', 'height': '32px', 'padding': '0 6px'})
+                        id='voltage-tags-container',
+                        children=[
+                            html.Span(
+                                [
+                                    f"{v} kV",
+                                    html.Span(
+                                        "×",
+                                        id={'type': 'voltage-tag-close', 'index': v},
+                                        n_clicks=0,
+                                        style={
+                                            'marginLeft': '6px',
+                                            'cursor': 'pointer',
+                                            'fontSize': '12px',
+                                            'fontWeight': 'bold'
+                                        }
+                                    )
+                                ],
+                                className='voltage-tag',
+                                style={
+                                    'display': 'inline-block',
+                                    'padding': '4px 8px',
+                                    'margin': '2px 4px 2px 0',
+                                    'backgroundColor': '#f5f5f5',
+                                    'border': '1px solid #d0d0d0',
+                                    'borderRadius': '4px',
+                                    'fontSize': '12px',
+                                    'color': '#3c3c3c'
+                                }
+                            ) for v in [132, 220, 275, 330, 400, 500]
                         ],
-                        style={'display': 'flex', 'alignItems': 'center'}
-                    )
+                        style={
+                            'minHeight': '60px',
+                            'maxHeight': '120px',
+                            'overflowY': 'auto',
+                            'padding': '8px',
+                            'border': '1px solid #e6e6e6',
+                            'borderRadius': '4px',
+                            'backgroundColor': 'white',
+                            'marginBottom': '8px'
+                        }
+                    ),
+                    dcc.Store(id='voltage-selected', data=[132, 220, 275, 330, 400, 500]),
                 ],
                 style={'padding': '14px 16px', 'borderBottom': '1px solid #e6e6e6'}
             ),
@@ -182,6 +266,7 @@ def create_layout():
             dcc.Store(id='substations-data'),
             dcc.Store(id='voltage-options', data=[132, 220, 275, 330, 400, 500]),
             dcc.Store(id='selected-feature'),
+            dcc.Store(id='edit-selection'),
         ],
         style={
             'width': '235px',
@@ -219,8 +304,7 @@ def create_layout():
                             },
                             edit=True,
                             position='topright'
-                        ),
-                        dl.GeoJSON(id='edit-selection', data=None)
+                        )
                     ]),
                     dl.ScaleControl(position='bottomleft'),
                     dl.LayersControl(

@@ -4,16 +4,16 @@ A professional GIS mapping tool for editing transmission lines and substations w
 
 ## Features
 
-- **Interactive Map Interface**: Full-featured map with drawing, editing, and selection tools
-- **Data Upload**: GeoJSON, CSV, and Excel for lines and substations
-- **Line & Substation Management**: Visualize, select, and edit transmission features
-- **Voltage Filtering**: Multi-select voltage chips (132-500 kV) with add/remove custom voltages
+- **Interactive Map Interface**: Full-featured map with drawing and editing tools
+- **Data Upload**: Support for GeoJSON, CSV, and Excel files
+- **Line & Substation Management**: Visualize and edit power transmission infrastructure
+- **Voltage Filtering**: Filter features by voltage levels (132-500 kV)
 - **Map Tools**: 
-  - Modify geometries (select → edit with Leaflet controls, save back to memory)
-  - Transform geometries (select → move/reshape markers/lines; rotation requires plugin if needed)
+  - Modify geometries
+  - Transform geometries
   - Cut-in tool for splitting lines
-- **Exports**: GeoJSON export for lines and substations
-- **Multiple Base Layers**: OpenStreetMap and Satellite
+- **Export Functionality**: Export edited data in GeoJSON format
+- **Multiple Base Layers**: Switch between OpenStreetMap and Satellite views
 
 ## Project Structure
 
@@ -61,27 +61,30 @@ http://127.0.0.1:8050/
 1. **Upload Lines**: Click "Upload Lines" to import transmission line data (GeoJSON, CSV, or Excel)
 2. **Upload Substations**: Click "Upload Substations" to import substation data
 
-### Editing & Transforming
+### Editing Features
 
-1) Pick **Map Tools** tab:
-  - **Modify geometries**: click a line/substation → it becomes selected and editable; save via Leaflet edit toolbar writes to in-memory GeoJSON.
-  - **Transform geome**: click and move features (lines/markers). Leaflet supports moving/reshaping; rotation would need a plugin.
+1. Select an **Editor Mode**:
+   - **Cut-In Tool**: Split existing lines
+   - **Draw Tool**: Draw new features
+   - **Edit Tool**: Modify existing features
+   - **Delete Tool**: Remove features
 
-2) Pick **Editor Mode**:
-  - **View & Edit Features**: select and edit existing features
-  - **Draw Transmission Lines**: draw polylines
-  - **Draw Substations**: drop markers
-  - **Cut-In Tool (Split Lines)**: drop marker to split
-
-3) Use the Leaflet edit toolbar (top-right) to save/cancel edits.
+2. Use the map drawing controls on the right side of the map
 
 ### Filtering
 
-Use the voltage filters to show/hide features by voltage level. Chips are removable; add custom kV via the input and Add button.
+Use the voltage filters to show/hide features by voltage level:
+- 132 kV
+- 220 kV
+- 275 kV
+- 330 kV
+- 400 kV
+- 500 kV
 
 ### Exporting Data
 
-Click **Export Lines** or **Export Subs** to download current in-memory GeoJSON (including edits).
+1. Click **Export Lines** to download all line features as GeoJSON
+2. Click **Export Subs** to download all substation features as GeoJSON
 
 ## File Format Support
 
@@ -143,7 +146,7 @@ python test.py
 
 ### Modifying Styles
 
-Global styles and logo are served from `/assets/custom.css` and `/assets/logo.png`. Update those to change branding.
+Custom CSS is included in the `app.index_string` in `app.py`. Modify the style section to change appearance.
 
 ## Troubleshooting
 

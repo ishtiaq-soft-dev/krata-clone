@@ -142,23 +142,43 @@ def create_geojson_layer(data, layer_type='lines'):
     """Create a Dash Leaflet GeoJSON layer from data"""
     if not data or 'features' not in data:
         return []
-
+    
+    # Style based on layer type
     if layer_type == 'lines':
-        style = {'color': '#4285F4', 'weight': 3, 'opacity': 0.8}
-        point_to_layer = None
-    else:
-        style = None
-        point_to_layer = dl.CircleMarker(radius=8, color='#FF6B35', fillColor='#FF6B35', fillOpacity=0.8)
-
+        style = {
+            'color': '#4285F4',
+            'weight': 3,
+            'opacity': 0.8
+        }
+    else:  # substations
+        style = {
+            'color': '#FF6B35',
+            'fillColor': '#FF6B35',
+            'fillOpacity': 0.8,
+            'radius': 8
+        }
+    
+    # Create popup content function
+    def create_popup(feature):
+        props = feature.get('properties', {})
+        popup_content = html.Div([
+            html.H6(props.get('name', 'Unknown'), style={'margin': '0 0 5px 0'}),
+            html.P([
+                html.Strong('Voltage: '),
+                html.Span(str(props.get('voltage', 'N/A')))
+            ], style={'margin': '0'}),
+        ])
+        return popup_content
+    
+    # Create GeoJSON component
     geojson = dl.GeoJSON(
         data=data,
+        style=style if layer_type == 'lines' else None,
+        pointToLayer=None if layer_type == 'lines' else dl.CircleMarker(radius=8),
         id=f'{layer_type}-geojson',
-        style=style,
-        pointToLayer=point_to_layer,
-        featureIdKey='properties.__fid',
-        zoomToBounds=True,
+        zoomToBounds=True
     )
-
+    
     return [geojson]
 
 
