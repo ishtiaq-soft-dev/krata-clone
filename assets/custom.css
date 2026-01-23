@@ -1,0 +1,349 @@
+/* Import Google Fonts for Roboto and Lora */
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Lora:wght@600;700&display=swap');
+
+:root {
+    /* Primary brand color (Orange) */
+    --bs-primary: #FF6200;
+    --bs-primary-rgb: 255, 98, 0;
+
+    /* Buttons */
+    --bs-btn-bg: var(--bs-primary);
+    --bs-btn-border-color: var(--bs-primary);
+    --bs-btn-hover-bg: #e65a00;
+    --bs-btn-hover-border-color: #e65a00;
+    --bs-btn-active-bg: #cc5200;
+    --bs-btn-active-border-color: #cc5200;
+}
+
+/* Ensure .btn-primary adopts your color in all states */
+.btn-primary {
+    background-color: var(--bs-primary) !important;
+    border-color: var(--bs-primary) !important;
+    font-family: system-ui, Roboto, Arial, sans-serif;
+    font-weight: 500;
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+    background-color: var(--bs-btn-hover-bg) !important;
+    border-color: var(--bs-btn-hover-border-color) !important;
+}
+
+.btn-primary:active {
+    background-color: var(--bs-btn-active-bg) !important;
+    border-color: var(--bs-btn-active-border-color) !important;
+}
+
+/* Light theme base */
+body {
+    background-color: #ffffff;
+    color: #000000;
+    font-family: system-ui, Roboto, Arial, sans-serif;
+    font-weight: 400;
+    font-size: 1rem;
+}
+
+/* Inputs and selects */
+.form-control,
+.form-select,
+.Select,
+.slider {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+    border-color: #ced4da !important;
+    font-family: system-ui, Roboto, Arial, sans-serif;
+    font-weight: 400;
+}
+
+/* Tabs subtle underline to match mock */
+.custom-tabs {
+    border-bottom: 1px solid #e6e6e6 !important;
+    padding-bottom: 2px;
+}
+
+.custom-tab {
+    color: #1b3c73 !important;
+    font-size: 13px;
+    padding: 6px 10px !important;
+    min-height: 30px;
+    border: none !important;
+}
+
+.custom-tab--selected {
+    border-bottom: 2px solid #1b3c73 !important;
+    font-weight: 600;
+}
+
+/* Dropdown chip sizing */
+.Select-value-label,
+.Select-placeholder,
+.Select--multi .Select-value-icon {
+    font-size: 12px !important;
+}
+
+/* Upload buttons spacing */
+.btn-upload {
+    text-transform: none;
+    font-size: 13px;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--bs-primary) !important;
+    box-shadow: 0 0 0 0.25rem rgba(var(--bs-primary-rgb), 0.25) !important;
+    outline: none;
+}
+
+.form-control.is-invalid:focus,
+.form-select.is-invalid:focus {
+    border-color: var(--bs-primary) !important;
+    box-shadow: 0 0 0 0.25rem rgba(var(--bs-primary-rgb), 0.25) !important;
+}
+
+/* Toast modal (bottom-right) */
+.custom-toast-modal .modal-dialog {
+    position: fixed;
+    bottom: 1rem;
+    right: 1rem;
+    margin: 0;
+    width: 30vw;
+    max-height: 70vh;
+    pointer-events: auto;
+    z-index: 1055;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.custom-toast-modal .modal-content {
+    flex: 1 1 0%;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 0.5rem;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+}
+
+.custom-toast-modal .modal-body {
+    overflow-y: auto;
+    flex: 1 1 0%;
+    min-height: 0;
+}
+
+/* Table modal */
+#table-modal .modal-content {
+    border-radius: 1rem;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    background-color: #ffffff;
+}
+
+#table-modal .modal-header {
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    background-color: #fafafa;
+    font-size: 1rem;
+    font-weight: 600;
+    padding: 1rem;
+    font-family: Lora, Georgia, serif;
+}
+
+#table-modal .modal-title {
+    color: #111827;
+    font-family: Lora, Georgia, serif;
+    font-weight: 700;
+}
+
+/* Dash DataTable styling */
+.dash-table-container .dash-spreadsheet-container .dash-spreadsheet-inner {
+    border: none !important;
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.06);
+    border-radius: 0.5rem;
+    overflow: hidden;
+}
+
+.dash-table-container .dash-spreadsheet-container th {
+    background-color: #f9fafb !important;
+    color: #374151 !important;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08) !important;
+    padding: 0.5rem 0.75rem !important;
+    font-family: Lora, Georgia, serif;
+}
+
+.dash-table-container .dash-spreadsheet-container td {
+    font-size: 0.875rem;
+    color: #111827;
+    padding: 0.5rem 0.75rem !important;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05) !important;
+    font-family: system-ui, Roboto, Arial, sans-serif;
+}
+
+/* Row states */
+.dash-table-container .dash-spreadsheet-container tr:hover td {
+    background-color: #f3f4f6 !important;
+}
+
+.dash-table-container .dash-spreadsheet-container tr:nth-child(odd) td {
+    background-color: #fcfcfd !important;
+}
+
+/* Utility color override for your orange accent */
+.text-warning {
+    color: #FF6200 !important;
+}
+
+.orange-stripes .ag-row:hover {
+    background-color: #ffc300 !important;
+}
+
+/* Map Toolbar Styles */
+#map-toolbar {
+    user-select: none;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+#toolbar-buttons {
+    visibility: visible !important;
+}
+
+.toolbar-button {
+    min-width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: transparent;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    color: #ffffff !important;
+    position: relative;
+    transition: all 0.2s;
+    padding: 8px;
+}
+
+.toolbar-button svg {
+    width: 24px !important;
+    height: 24px !important;
+    color: #ffffff !important;
+    fill: #ffffff !important;
+}
+
+.toolbar-button:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.toolbar-button.active {
+    background-color: #1e88ff;
+}
+
+.toolbar-button.active:hover {
+    background-color: #1976d2;
+}
+
+/* Drawing mode indicator */
+.drawing-active {
+    border: 2px solid #1e88ff !important;
+    box-shadow: 0 0 10px rgba(30, 136, 255, 0.5) !important;
+}
+
+.toolbar-button svg {
+    width: 20px;
+    height: 20px;
+}
+
+/* Tooltip Styles */
+.map-tooltip {
+    background-color: #1e88ff;
+    color: white;
+    padding: 14px 16px;
+    border-radius: 10px;
+    font-size: 14px;
+    line-height: 1.4;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    max-width: 280px;
+    pointer-events: none;
+    position: absolute;
+    z-index: 2000;
+}
+
+.map-tooltip-title {
+    font-weight: 600;
+    font-size: 15px;
+    margin-bottom: 4px;
+}
+
+.map-tooltip-description {
+    font-size: 13px;
+    opacity: 0.95;
+}
+
+.map-tooltip-arrow {
+    position: absolute;
+    width: 0;
+    height: 0;
+    border-style: solid;
+}
+
+.map-tooltip-arrow.top {
+    bottom: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-width: 8px 8px 0 8px;
+    border-color: #1e88ff transparent transparent transparent;
+}
+
+/* Geometry Panel Styles */
+.geometry-item {
+    padding: 10px;
+    margin-bottom: 8px;
+    background-color: #f8f9fa;
+    border-radius: 6px;
+    border: 1px solid #e0e0e0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.geometry-item-label {
+    flex: 1;
+    font-size: 13px;
+    font-weight: 500;
+    color: #333;
+}
+
+.geometry-item-actions {
+    display: flex;
+    gap: 6px;
+}
+
+.geometry-item-button {
+    padding: 4px 10px;
+    font-size: 12px;
+    border-radius: 4px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.geometry-item-button.edit {
+    background-color: #1e88ff;
+    color: white;
+}
+
+.geometry-item-button.edit:hover {
+    background-color: #1976d2;
+}
+
+.geometry-item-button.delete {
+    background-color: #dc3545;
+    color: white;
+}
+
+.geometry-item-button.delete:hover {
+    background-color: #c82333;
+}
